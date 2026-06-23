@@ -1,0 +1,34 @@
+name: Release
+
+# Dispara ao enviar uma tag de versão, ex.: git tag v1.0.0 && git push origin v1.0.0
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # necessário para criar a GitHub Release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # histórico completo para gerar as notas
+
+      - name: Empacotar catálogo
+        run: |
+          zip -r "design-patterns-${{ github.ref_name }}.zip" \
+            skills rules.md README.md LICENSE
+
+      - name: Criar GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            --repo "${{ github.repository }}" \
+            --title "${{ github.ref_name }}" \
+            --generate-notes \
+            "design-patterns-${{ github.ref_name }}.zip"
