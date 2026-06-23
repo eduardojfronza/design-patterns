@@ -140,6 +140,20 @@ Contribuições são bem-vindas! Para manter a consistência:
 
 Abra uma *issue* ou um *pull request* com sua sugestão.
 
+## Versionamento e releases
+
+Releases são automatizados via GitHub Actions (`.github/workflows/release.yml`).
+Para publicar uma nova versão, crie e envie uma tag no formato `v*`:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+O workflow gera a **GitHub Release** com notas automáticas (a partir dos commits
+e PRs desde a última tag) e anexa um `.zip` com o catálogo (`skills/`, `rules.md`,
+`README.md`, `LICENSE`). Usa-se [versionamento semântico](https://semver.org/lang/pt-BR/).
+
 ## Crédito
 
 Conteúdo baseado no catálogo de design patterns do
